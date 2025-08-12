@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Eu te amo, pai 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(to bottom right, #ffe6f0, #ffccff);
+      overflow: hidden;
+    }
+    h1 {
+      color: #ff3399;
+      text-align: center;
+      margin-top: 30px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .heart {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Red_heart.svg/768px-Red_heart.svg.png') no-repeat center;
+      background-size: contain;
+      animation: floatHeart 8s infinite ease-in;
+    }
+    .explosion-heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Red_heart.svg/768px-Red_heart.svg.png') no-repeat center;
+      background-size: contain;
+      animation: explodeHeart 2s ease-out forwards;
+    }
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) scale(0.5) rotate(0deg);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    @keyframes explodeHeart {
+      0% {
+        transform: scale(0.5) translate(0, 0);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.5) translate(var(--x), var(--y));
+        opacity: 0;
+      }
+    }
+    .star {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Star_icon_stylized.svg/1024px-Star_icon_stylized.svg.png') no-repeat center;
+      background-size: contain;
+      animation: sparkle 4s infinite ease-in-out;
+    }
+    @keyframes sparkle {
+      0%, 100% { transform: scale(0.5) rotate(0deg); opacity: 0; }
+      50% { transform: scale(1.2) rotate(360deg); opacity: 1; }
+    }
+    .game-box {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px #ff66b3;
+      text-align: center;
+      animation: bounce 3s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -10px); }
+    }
+    button {
+      padding: 10px 20px;
+      background: #ff3399;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    .message {
+      font-size: 20px;
+      color: #cc0066;
+      margin-top: 20px;
+      display: none;
+    }
+    .final-message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 26px;
+      color: #ff0066;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px pink;
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <h1>Feliz dia dos pais 💕</h1>
+  <div class="game-box">
+    <p>Clique no botão e descubra o quanto eu te amo! 💘</p>
+    <button onclick="showLove()">Clique aqui</button>
+    <div class="message" id="message"></div>
+  </div>
+  <div class="final-message" id="finalMessage">🎉 SURPRESAAAA!! 🎉<br>Você é o melhor pai do mundo! 💖</div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 6 + Math.random() * 6 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 12000);
+    }
+
+    function createStar() {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = Math.random() * 100 + 'vh';
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 5000);
+    }
+
+    function explodeHearts() {
+      for (let i = 0; i < 50; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'explosion-heart';
+        heart.style.left = '50%';
+        heart.style.top = '50%';
+        const x = (Math.random() - 0.5) * 300 + 'px';
+        const y = (Math.random() - 0.5) * 300 + 'px';
+        heart.style.setProperty('--x', x);
+        heart.style.setProperty('--y', y);
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }
+    }
+
+    setInterval(createHeart, 300);
+    setInterval(createStar, 700);
+
+    function showLove() {
+      const message = document.getElementById('message');
+      message.style.display = 'block';
+      message.innerHTML = `✨ Meu amor por você é infinito! ✨ <br>
+        Você é meu herói, meu exemplo e meu melhor amigo. Te amo, pai!`;
+
+      setTimeout(() => {
+        explodeHearts();
+        const final = document.getElementById('finalMessage');
+        final.style.display = 'block';
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
